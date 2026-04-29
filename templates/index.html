@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Dynamic and descriptive title -->
+    <title>Network Traffic Analyzer Dashboard</title>
+    
+    <!-- Link to our local styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    
+    <!-- External fonts & icons for modern aesthetic -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation Menu -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-network-wired"></i> NetAnalyzer</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active">
+                    <a href="/"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+            <header>
+                <h1>Network Traffic Overview</h1>
+                
+                <!-- File Upload Form (Header Action) -->
+                <div class="upload-section" style="display: flex; gap: 15px; align-items: center;">
+                    <form action="/upload" method="post" enctype="multipart/form-data" class="upload-form">
+                        <label for="file-upload" class="custom-file-upload">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Upload CSV File
+                        </label>
+                        <!-- Automatically sumbit on file selection event -->
+                        <input id="file-upload" type="file" name="file" accept=".csv" onchange="this.form.submit()"/>
+                    </form>
+                    <a href="/reset" class="reset-button" title="Reset Dashboard">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </a>
+                </div>
+            </header>
+
+            <!-- Modern Statistics Cards Grid -->
+            <section class="stats-grid">
+                <!-- Total Data Usage Card -->
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Total Data Usage</h3>
+                        <p>{{ stats.total_mb }} MB</p>
+                    </div>
+                </div>
+
+                <!-- TCP Packets Card -->
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-exchange-alt"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>TCP Packets</h3>
+                        <p>{{ stats.tcp_count }}</p>
+                    </div>
+                </div>
+
+                <!-- UDP Packets Card -->
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>UDP Packets</h3>
+                        <p>{{ stats.udp_count }}</p>
+                    </div>
+                </div>
+
+                <!-- Top Destination IP Card -->
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Top Destination</h3>
+                        <p>{{ stats.top_ip }}</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Visualization Grid -->
+            <section class="charts-grid">
+                <!-- Pie Chart (Protocol Breakdown) -->
+                <div class="chart-card">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Protocol Distribution</h3>
+                    <!-- Appending timestamp to avoid browser caching of old images -->
+                    <img src="{{ url_for('static', filename='charts/protocol_chart.png') }}?t={{ range(1, 1000000) | random }}" alt="Protocol Distribution Chart">
+                </div>
+
+                <!-- Bar Chart (Top 5 IPs) -->
+                <div class="chart-card">
+                    <h3><i class="fa-solid fa-chart-bar"></i> Top 5 Destination IPs</h3>
+                    <!-- Appending timestamp to avoid browser caching of old images -->
+                    <img src="{{ url_for('static', filename='charts/top_ips_chart.png') }}?t={{ range(1, 1000000) | random }}" alt="Top IPs Chart">
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
